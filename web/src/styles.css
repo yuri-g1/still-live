@@ -246,11 +246,7 @@ footer {
     grid-row: 2;
   }
 
-  .axis .hovered {
-  color: var(--paper);
-}
-
-.axis > span {
+  .axis > span {
     grid-column: 1 / -1;
   }
 }

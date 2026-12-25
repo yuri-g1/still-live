@@ -27,6 +27,13 @@
           "ms": 55,
           "checkedAt": "2026-12-25T02:05:14+00:00",
           "screenshot": "yuri-g1.github.io-2026-12-25T02-05-14.jpg"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 192,
+          "checkedAt": "2026-12-25T17:27:09+00:00",
+          "screenshot": "yuri-g1.github.io-2026-12-25T17-27-09.jpg"
         }
       ]
     },
@@ -57,6 +64,13 @@
           "ms": 84,
           "checkedAt": "2026-12-25T02:05:14+00:00",
           "screenshot": "www.vasonim.com-2026-12-25T02-05-14.jpg"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 182,
+          "checkedAt": "2026-12-25T17:27:09+00:00",
+          "screenshot": "www.vasonim.com-2026-12-25T17-27-09.jpg"
         }
       ]
     },
@@ -87,6 +101,13 @@
           "ms": 297,
           "checkedAt": "2026-12-25T02:05:14+00:00",
           "screenshot": "www.allcove.ro-2026-12-25T02-05-14.jpg"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 1173,
+          "checkedAt": "2026-12-25T17:27:09+00:00",
+          "screenshot": "www.allcove.ro-2026-12-25T17-27-09.jpg"
         }
       ]
     },
@@ -117,6 +138,13 @@
           "ms": 112,
           "checkedAt": "2026-12-25T02:05:16+00:00",
           "screenshot": "www.havenfort-logistics.com-2026-12-25T02-05-16.jpg"
+        },
+        {
+          "up": false,
+          "statusCode": 429,
+          "ms": 153,
+          "checkedAt": "2026-12-25T17:27:12+00:00",
+          "screenshot": "www.havenfort-logistics.com-2026-12-25T17-27-12.jpg"
         }
       ]
     },
@@ -147,6 +175,13 @@
           "ms": 110,
           "checkedAt": "2026-12-25T02:05:16+00:00",
           "screenshot": "www.lomarline.com-2026-12-25T02-05-16.jpg"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 305,
+          "checkedAt": "2026-12-25T17:27:12+00:00",
+          "screenshot": "www.lomarline.com-2026-12-25T17-27-12.jpg"
         }
       ]
     }

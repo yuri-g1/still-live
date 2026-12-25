@@ -20,6 +20,13 @@
           "statusCode": 200,
           "ms": 89,
           "checkedAt": "2026-12-24T17:29:57+00:00"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 55,
+          "checkedAt": "2026-12-25T02:05:14+00:00",
+          "screenshot": "yuri-g1.github.io-2026-12-25T02-05-14.jpg"
         }
       ]
     },
@@ -43,6 +50,13 @@
           "statusCode": 200,
           "ms": 143,
           "checkedAt": "2026-12-24T17:29:57+00:00"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 84,
+          "checkedAt": "2026-12-25T02:05:14+00:00",
+          "screenshot": "www.vasonim.com-2026-12-25T02-05-14.jpg"
         }
       ]
     },
@@ -66,6 +80,13 @@
           "statusCode": 200,
           "ms": 1113,
           "checkedAt": "2026-12-24T17:29:57+00:00"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 297,
+          "checkedAt": "2026-12-25T02:05:14+00:00",
+          "screenshot": "www.allcove.ro-2026-12-25T02-05-14.jpg"
         }
       ]
     },
@@ -89,6 +110,13 @@
           "statusCode": 429,
           "ms": 104,
           "checkedAt": "2026-12-24T17:29:59+00:00"
+        },
+        {
+          "up": false,
+          "statusCode": 429,
+          "ms": 112,
+          "checkedAt": "2026-12-25T02:05:16+00:00",
+          "screenshot": "www.havenfort-logistics.com-2026-12-25T02-05-16.jpg"
         }
       ]
     },
@@ -112,6 +140,13 @@
           "statusCode": 200,
           "ms": 277,
           "checkedAt": "2026-12-24T17:29:59+00:00"
+        },
+        {
+          "up": true,
+          "statusCode": 200,
+          "ms": 110,
+          "checkedAt": "2026-12-25T02:05:16+00:00",
+          "screenshot": "www.lomarline.com-2026-12-25T02-05-16.jpg"
         }
       ]
     }

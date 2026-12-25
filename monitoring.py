@@ -4,11 +4,14 @@ import smtplib
 from datetime import datetime, timezone
 from email.message import EmailMessage
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
+from playwright.sync_api import Error, sync_playwright
 from termcolor import colored
 
 STATUS_FILE = Path(__file__).parent / "web" / "public" / "status.json"
+SCREENSHOTS_DIR = STATUS_FILE.parent / "screenshots"
 HISTORY_SIZE = 30
 
 message = EmailMessage()
@@ -39,6 +42,38 @@ for website in websitesToCheck:
         haveIssues.append(website)
 
 
+def take_screenshot(browser, website):
+    page = browser.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=0.5)
+    try:
+        page.goto(website, timeout=20000)
+    except Error:
+        pass  # A site that is down still gets a screenshot, of the browser error page.
+    page.wait_for_timeout(6000)  # Lets loading screens and animations finish.
+
+    time = results[website]["checkedAt"][:19].replace(":", "-")
+    filename = f"{urlparse(website).hostname}-{time}.jpg"
+    page.screenshot(path=SCREENSHOTS_DIR / filename, type="jpeg", quality=70)
+    page.close()
+    results[website]["screenshot"] = filename
+
+
+def take_screenshots():
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel="chrome")
+        for website in websitesToCheck:
+            try:
+                take_screenshot(browser, website)
+            except Error as error:
+                print(f"No screenshot of {website}: {error}")
+
+
+def delete_old_screenshots(sites):
+    used = {check.get("screenshot") for site in sites for check in site["checks"]}
+    for file in SCREENSHOTS_DIR.glob("*.jpg"):
+        if file.name not in used:
+            file.unlink()
+
+
 def load_history():
     if not STATUS_FILE.exists():
         return {}
@@ -54,6 +89,7 @@ def save_status():
     ]
     STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
     STATUS_FILE.write_text(json.dumps({"sites": sites}, indent=2) + "\n", encoding="utf-8")
+    delete_old_screenshots(sites)
 
 
 def finalizar():
@@ -64,6 +100,12 @@ def finalizar():
         message.set_content("Something went wrong with the following websites, please check:" + f"[{haveIssues}]")
 
 finalizar()
+
+# The results matter more than the screenshots, so they are saved even if the browser fails.
+try:
+    take_screenshots()
+except Error as error:
+    print(f"No screenshots: {error}")
 
 # Saved before the email, so a failed send does not lose the results.
 save_status()

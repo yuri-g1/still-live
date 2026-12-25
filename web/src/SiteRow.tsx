@@ -5,6 +5,7 @@ export type Check = {
   statusCode: number | null;
   ms: number | null;
   checkedAt: string;
+  screenshot?: string;
 };
 
 export type Site = {
@@ -78,7 +79,11 @@ export default function SiteRow({ site, column, onHover }: Props) {
             className={tickClass(check, index === column)}
             style={{ "--height": tickHeight(check, slowest), "--index": index } as CSSProperties}
             onPointerEnter={check ? () => onHover(index) : undefined}
-          />
+          >
+            {check?.screenshot && (
+              <img loading="lazy" src={`/screenshots/${check.screenshot}`} alt="" width="640" height="400" />
+            )}
+          </span>
         ))}
       </div>
       <Result check={slots[column]} />

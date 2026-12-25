@@ -172,6 +172,7 @@ footer {
 }
 
 .ticks {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(30, 1fr);
   height: 2.75rem;
@@ -195,6 +196,28 @@ footer {
   /* Bars rise from the oldest day to today. */
   animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   animation-delay: calc(var(--index) * 20ms);
+}
+
+/* Hidden lazy images are only downloaded on hover. */
+.tick img {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 0.5rem);
+  /* Follows the bar, but never leaves the chart. */
+  left: calc(var(--index) / 29 * 100%);
+  translate: calc(var(--index) / -29 * 100%);
+  width: min(20rem, 100%);
+  height: auto;
+  border: 1px solid #3b3b39;
+  border-radius: 0.75rem;
+  background: var(--line);
+  box-shadow: 0 1rem 2.5rem #000000b3;
+  pointer-events: none;
+}
+
+.tick:hover img {
+  display: block;
 }
 
 .tick.empty::before {

@@ -29,8 +29,11 @@ for website in websitesToCheck:
     try:
         resposta = requests.get(website, timeout=10)
         ms = round(resposta.elapsed.total_seconds() * 1000)
-        results[website] = {"up": resposta.ok, "statusCode": resposta.status_code, "ms": ms, "checkedAt": checkedAt}
-        if resposta.ok:
+        # Vercel's bot check answers 429 to scripts even when the site is up.
+        botCheck = resposta.headers.get("x-vercel-mitigated") == "challenge"
+        isUp = resposta.ok or botCheck
+        results[website] = {"up": isUp, "statusCode": resposta.status_code, "ms": ms, "checkedAt": checkedAt}
+        if isUp:
             print(f"{website}" + colored(" is running ok", "green") + colored(f" ({ms} ms)", "blue"))
         else:
             print(website + colored(f" returned error {resposta.status_code}", "red"))

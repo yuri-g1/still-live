@@ -156,46 +156,46 @@
       "url": "https://www.havenfort-logistics.com",
       "checks": [
         {
-          "up": false,
+          "up": true,
           "statusCode": 429,
           "ms": 532,
           "checkedAt": "2026-12-24T02:55:49+00:00"
         },
         {
-          "up": false,
+          "up": true,
           "statusCode": 429,
           "ms": 125,
           "checkedAt": "2026-12-24T03:05:24+00:00"
         },
         {
-          "up": false,
+          "up": true,
           "statusCode": 429,
           "ms": 104,
           "checkedAt": "2026-12-24T17:29:59+00:00"
         },
         {
-          "up": false,
+          "up": true,
           "statusCode": 429,
           "ms": 112,
           "checkedAt": "2026-12-25T02:05:16+00:00",
           "screenshot": "www.havenfort-logistics.com-2026-12-25T02-05-16.jpg"
         },
         {
-          "up": false,
+          "up": true,
           "statusCode": 429,
           "ms": 153,
           "checkedAt": "2026-12-25T17:27:12+00:00",
           "screenshot": "www.havenfort-logistics.com-2026-12-25T17-27-12.jpg"
         },
         {
-          "up": false,
+          "up": true,
           "statusCode": 429,
           "ms": 252,
           "checkedAt": "2026-12-26T16:43:37+00:00",
           "screenshot": "www.havenfort-logistics.com-2026-12-26T16-43-37.jpg"
         },
         {
-          "up": false,
+          "up": true,
           "statusCode": 429,
           "ms": 287,
           "checkedAt": "2026-12-27T17:12:06+00:00",

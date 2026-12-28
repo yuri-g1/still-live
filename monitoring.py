@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import smtplib
 from datetime import datetime, timezone
 from email.message import EmailMessage
@@ -26,9 +27,14 @@ results = {}
 for website in websitesToCheck:
     checkedAt = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
+    def get_reason(error):
+        response = re.split("(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", error)
+        return " ".join(response)
+
     try:
         response = requests.get(website, timeout=10)
         ms = round(response.elapsed.total_seconds() * 1000)
+
         # vercel blocks bots with a 429, the site is still up
         botCheck = response.headers.get("x-vercel-mitigated") == "challenge"
         isUp = response.ok or botCheck
@@ -39,9 +45,9 @@ for website in websitesToCheck:
             print(website + colored(f" returned error {response.status_code}", "red"))
             haveIssues.append(f"{website} (error {response.status_code})")
 
-    except requests.RequestException:
-        results[website] = {"up": False, "statusCode": None, "ms": None, "checkedAt": checkedAt}
-        print(f"{website}" + colored(" is not running ok", "red"))
+    except requests.RequestException as error:
+        results[website] = {"up": False, "statusCode": get_reason((type(error).__name__)), "ms": None, "checkedAt": checkedAt}
+        print(f"{website}" + colored(" is not running ok", "red") + (f" {get_reason((type(error).__name__))}"))
         haveIssues.append(website)
 
 
@@ -98,7 +104,7 @@ def save_status():
 def build_message():
     if len(haveIssues) == 0:
         message.set_content("Projects are all live")
-    
+
     else:
         message.set_content("Something went wrong with the following websites, please check:" + f"[{haveIssues}]")
 

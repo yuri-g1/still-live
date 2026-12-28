@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 export type Check = {
   up: boolean;
-  statusCode: number | null;
+  statusCode: number | string | null;
   ms: number | null;
   checkedAt: string;
   screenshot?: string;
@@ -48,7 +48,7 @@ function Result({ check }: { check: Check | null }) {
   if (!check) return <span className="result">No data</span>;
   if (check.up) return <span className="result">{check.ms} ms</span>;
   return (
-    <span className="result failed">{check.statusCode ? `Error ${check.statusCode}` : "Down"}</span>
+    <span className="result failed">{typeof check.statusCode === "number" ? `Error ${check.statusCode}` : (check.statusCode ?? "Down")}</span>
   );
 }
 

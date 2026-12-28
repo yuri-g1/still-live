@@ -27,17 +27,17 @@ for website in websitesToCheck:
     checkedAt = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     try:
-        resposta = requests.get(website, timeout=10)
-        ms = round(resposta.elapsed.total_seconds() * 1000)
-        # Vercel's bot check answers 429 to scripts even when the site is up.
-        botCheck = resposta.headers.get("x-vercel-mitigated") == "challenge"
-        isUp = resposta.ok or botCheck
-        results[website] = {"up": isUp, "statusCode": resposta.status_code, "ms": ms, "checkedAt": checkedAt}
+        response = requests.get(website, timeout=10)
+        ms = round(response.elapsed.total_seconds() * 1000)
+        # vercel blocks bots with a 429, the site is still up
+        botCheck = response.headers.get("x-vercel-mitigated") == "challenge"
+        isUp = response.ok or botCheck
+        results[website] = {"up": isUp, "statusCode": response.status_code, "ms": ms, "checkedAt": checkedAt}
         if isUp:
             print(f"{website}" + colored(" is running ok", "green") + colored(f" ({ms} ms)", "blue"))
         else:
-            print(website + colored(f" returned error {resposta.status_code}", "red"))
-            haveIssues.append(f"{website} (error {resposta.status_code})")
+            print(website + colored(f" returned error {response.status_code}", "red"))
+            haveIssues.append(f"{website} (error {response.status_code})")
 
     except requests.RequestException:
         results[website] = {"up": False, "statusCode": None, "ms": None, "checkedAt": checkedAt}
@@ -50,8 +50,8 @@ def take_screenshot(browser, website):
     try:
         page.goto(website, timeout=20000)
     except Error:
-        pass  # A site that is down still gets a screenshot, of the browser error page.
-    page.wait_for_timeout(6000)  # Lets loading screens and animations finish.
+        pass  # still take the screenshot if the site is down
+    page.wait_for_timeout(6000)  # wait for animations
 
     time = results[website]["checkedAt"][:19].replace(":", "-")
     filename = f"{urlparse(website).hostname}-{time}.jpg"
@@ -95,30 +95,28 @@ def save_status():
     delete_old_screenshots(sites)
 
 
-def finalizar():
+def build_message():
     if len(haveIssues) == 0:
         message.set_content("Projects are all live")
     
     else:
         message.set_content("Something went wrong with the following websites, please check:" + f"[{haveIssues}]")
 
-finalizar()
+build_message()
 
-# The results matter more than the screenshots, so they are saved even if the browser fails.
 try:
     take_screenshots()
 except Error as error:
     print(f"No screenshots: {error}")
 
-# Saved before the email, so a failed send does not lose the results.
+# save before the email in case it fails
 save_status()
 
-# Read only here, so a missing variable does not stop the checks from being saved.
-emailyu = os.environ["EMAIL"]
-EMAIL_SENHA = os.environ["EMAIL_SENHA"]
-message["From"] = emailyu
-message["To"] = emailyu
+email = os.environ["EMAIL"]
+password = os.environ["EMAIL_PASSWORD"]
+message["From"] = email
+message["To"] = email
 
 with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-    server.login(emailyu, EMAIL_SENHA)
+    server.login(email, password)
     server.send_message(message)

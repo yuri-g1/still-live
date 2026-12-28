@@ -23,7 +23,7 @@ export function formatTime(date: string) {
   return new Date(date).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
 }
 
-// Pads newer sites on the left, so the same column is the same day in every row.
+// empty slots on the left so the days line up
 export function toSlots(checks: Check[]): (Check | null)[] {
   const emptySlots = Math.max(HISTORY_SIZE - checks.length, 0);
   return [...Array<null>(emptySlots).fill(null), ...checks];
@@ -38,7 +38,7 @@ function tickClass(check: Check | null, selected: boolean) {
   return `tick ${state}${selected ? " selected" : ""}`;
 }
 
-// Taller means slower. A failure always fills the whole height.
+// taller = slower
 function tickHeight(check: Check | null, slowest: number) {
   if (!check || !check.up) return 1;
   return 0.3 + (check.ms! / slowest) * 0.7;

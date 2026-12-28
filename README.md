@@ -24,7 +24,7 @@ In PowerShell:
 ```powershell
 pip install -r requirements.txt
 $env:EMAIL = "you@example.com"
-$env:EMAIL_SENHA = "your-app-password"
+$env:EMAIL_PASSWORD = "your-app-password"
 python monitoring.py
 ```
 

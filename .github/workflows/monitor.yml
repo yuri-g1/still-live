@@ -20,9 +20,8 @@ jobs:
       - run: python monitoring.py
         env:
           EMAIL: ${{ secrets.EMAIL }}
-          EMAIL_SENHA: ${{ secrets.EMAIL_SENHA }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_SENHA }}
       - name: Commit status
-        # Also runs when the email step fails.
         if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"

@@ -8,7 +8,6 @@ async function loadSites(): Promise<Site[]> {
   return data.sites;
 }
 
-// Drawn here rather than loaded from logo.svg, which follows the system theme for the favicon.
 function Logo() {
   return (
     <svg className="logo" viewBox="5 5 22 22" aria-hidden="true">
@@ -59,7 +58,7 @@ function Page({ message, children }: { message?: string; children?: ReactNode })
 }
 
 function Board({ sites }: { sites: Site[] }) {
-  // The day under the pointer, as a column of the history. Null means the latest check.
+  // null = latest check
   const [hovered, setHovered] = useState<number | null>(null);
   const column = hovered ?? HISTORY_SIZE - 1;
 

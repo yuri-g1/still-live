@@ -62,12 +62,12 @@ function Domain({ check }: { check: Check }) {
   if (!check.domainExpires) return null;
   const daysLeft = (Date.parse(check.domainExpires) - Date.now()) / 86_400_000;
   return (
-    <span
-      className={daysLeft < 30 ? "expiring" : undefined}
-      title={check.domainChanged ? `Domain last changed ${formatFullDate(check.domainChanged)}` : undefined}
-    >
-      Domain expires {formatFullDate(check.domainExpires)}
-    </span>
+    <>
+      <span className={daysLeft < 30 ? "expiring" : undefined}>
+        Domain expires {formatFullDate(check.domainExpires)}
+      </span>
+      {check.domainChanged && <span>Domain last changed {formatFullDate(check.domainChanged)}</span>}
+    </>
   );
 }
 

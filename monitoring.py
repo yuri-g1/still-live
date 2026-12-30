@@ -69,9 +69,10 @@ for website in websitesToCheck:
             haveIssues.append(f"{website} (error {response.status_code})")
 
     except requests.RequestException as error:
-        results[website] = {"up": False, "statusCode": get_reason((type(error).__name__)), "ms": None, "checkedAt": checkedAt}
-        print(f"{website}" + colored(" is not running ok", "red") + (f" {get_reason((type(error).__name__))}"))
-        haveIssues.append(website)
+        reason = get_reason(type(error).__name__)
+        results[website] = {"up": False, "statusCode": reason, "ms": None, "checkedAt": checkedAt}
+        print(f"{website}" + colored(" is not running ok", "red") + f" {reason}")
+        haveIssues.append(f"{website} ({reason})")
 
     exp, lastchange = get_exp_and_lastchange(website)
     results[website]["domainExpires"] = exp
@@ -133,7 +134,7 @@ def build_message():
         message.set_content("Projects are all live")
 
     else:
-        message.set_content("Something went wrong with the following websites, please check:" + f"[{haveIssues}]")
+        message.set_content("Something went wrong with the following websites, please check:\n\n" + "\n".join(haveIssues))
 
 build_message()
 

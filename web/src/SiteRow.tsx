@@ -6,6 +6,8 @@ export type Check = {
   ms: number | null;
   checkedAt: string;
   screenshot?: string;
+  domainExpires?: string | null;
+  domainChanged?: string | null;
 };
 
 export type Site = {
@@ -17,6 +19,10 @@ export const HISTORY_SIZE = 30;
 
 export function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+function formatFullDate(date: string) {
+  return new Date(date).toLocaleDateString("en-US", { dateStyle: "medium" });
 }
 
 export function formatTime(date: string) {
@@ -52,6 +58,19 @@ function Result({ check }: { check: Check | null }) {
   );
 }
 
+function Domain({ check }: { check: Check }) {
+  if (!check.domainExpires) return null;
+  const daysLeft = (Date.parse(check.domainExpires) - Date.now()) / 86_400_000;
+  return (
+    <span
+      className={daysLeft < 30 ? "expiring" : undefined}
+      title={check.domainChanged ? `Domain last changed ${formatFullDate(check.domainChanged)}` : undefined}
+    >
+      Domain expires {formatFullDate(check.domainExpires)}
+    </span>
+  );
+}
+
 type Props = {
   site: Site;
   column: number;
@@ -71,6 +90,7 @@ export default function SiteRow({ site, column, onHover }: Props) {
           {siteName(site.url)}
         </a>
         <span>{uptime}% uptime</span>
+        <Domain check={site.checks[site.checks.length - 1]} />
       </div>
       <div className="ticks" role="img" aria-label={`${upCount} of the last ${site.checks.length} checks were up`}>
         {slots.map((check, index) => (

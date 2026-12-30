@@ -124,6 +124,10 @@ dt {
   font-size: 0.75rem;
 }
 
+.name .expiring {
+  color: var(--down);
+}
+
 a {
   justify-self: start;
   color: inherit;

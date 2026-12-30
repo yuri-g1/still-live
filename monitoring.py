@@ -24,12 +24,35 @@ websitesToCheck = ["https://yuri-g1.github.io", "https://www.vasonim.com/", "htt
 haveIssues = []
 results = {}
 
+# only works for .com domains
+def get_exp_and_lastchange(url):
+    domain = url[12:].replace("/", "")
+    exp = None
+    lastchange = None
+
+    try:
+        response = requests.get(f"https://rdap.verisign.com/com/v1/domain/{domain}", timeout=10)
+        data = response.json()
+    except requests.RequestException:
+        return exp, lastchange
+
+    for event in data["events"]:
+        if event["eventAction"] == "last changed":
+            lastchange = event["eventDate"]
+
+        if event["eventAction"] == "expiration":
+            exp = event["eventDate"]
+
+    return exp, lastchange
+
+
+def get_reason(error):
+    response = re.split("(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", error)
+    return " ".join(response)
+
+
 for website in websitesToCheck:
     checkedAt = datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-    def get_reason(error):
-        response = re.split("(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", error)
-        return " ".join(response)
 
     try:
         response = requests.get(website, timeout=10)
@@ -49,6 +72,10 @@ for website in websitesToCheck:
         results[website] = {"up": False, "statusCode": get_reason((type(error).__name__)), "ms": None, "checkedAt": checkedAt}
         print(f"{website}" + colored(" is not running ok", "red") + (f" {get_reason((type(error).__name__))}"))
         haveIssues.append(website)
+
+    exp, lastchange = get_exp_and_lastchange(website)
+    results[website]["domainExpires"] = exp
+    results[website]["domainChanged"] = lastchange
 
 
 def take_screenshot(browser, website):

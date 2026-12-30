@@ -83,9 +83,11 @@ def take_screenshot(browser, website):
     page = browser.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=0.5)
     try:
         page.goto(website, timeout=20000)
+        # blur comes out upside down on github
+        page.add_style_tag(content="* { backdrop-filter: none !important; }")
     except Error:
         pass  # still take the screenshot if the site is down
-    page.wait_for_timeout(6000)  # wait for animations
+    page.wait_for_timeout(10000)  # wait for animations
 
     time = results[website]["checkedAt"][:19].replace(":", "-")
     filename = f"{urlparse(website).hostname}-{time}.jpg"

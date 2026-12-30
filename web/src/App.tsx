@@ -82,7 +82,7 @@ function Board({ sites }: { sites: Site[] }) {
           <SiteRow key={site.url} site={site} column={column} onHover={setHovered} />
         ))}
       </section>
-      <footer>Checked every day at 08:00 in Brasília.</footer>
+      <footer>Checked once a day.</footer>
     </Page>
   );
 }

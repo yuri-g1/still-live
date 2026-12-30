@@ -4,7 +4,7 @@ Checks a list of websites once a day, emails the result and shows the history on
 
 ## How it works
 
-1. GitHub Actions runs `monitoring.py` every day at 08:00 in Brasília (11:00 UTC). It can also be run manually.
+1. GitHub Actions runs `monitoring.py` once a day. It can also be run manually.
 2. The script checks each site, takes a screenshot of it and saves the last 30 results to `web/public`.
 3. It sends the result by email.
 4. The workflow commits the results, even if the email fails, and Vercel deploys again.
